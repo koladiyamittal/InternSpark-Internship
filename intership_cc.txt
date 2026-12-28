@@ -1,0 +1,26 @@
+1. cd "DD"  
+2. docker pull ubuntu:24.04 
+3. docker run -it --name iris-server `
+  -p 8000:8000 `
+  -p 8501:8501 `
+  --mount "type=bind,source=$($PWD.Path),target=/app" `
+  ubuntu:24.04 bash
+
+4. apt update  (it will take some time)
+5. apt install -y python3 python3-pip python3-venv
+6. python3 -m venv /opt/venv
+7. source /opt/venv/bin/activate
+8. pip install -r /app/requirements.txt 
+9. ls -l /app
+10. cd /app
+11. uvicorn main:app --host 0.0.0.0 --port 8000 > /tmp/fastapi.log 2>&1 & cat /tmp/fastapi.log
+12. streamlit run iris_ui.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+
+
+Now in CMD type the below commands : 
+
+winget install ngrok -s msstore
+ngrok config add-authtoken YOUR_AUTHTOKEN (here paste the auth token u just copied  )
+ngrok http 8000  (for UI write 8501)
+
+

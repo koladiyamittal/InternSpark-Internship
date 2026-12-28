@@ -24,3 +24,5 @@ ngrok config add-authtoken YOUR_AUTHTOKEN (here paste the auth token u just copi
 ngrok http 8000  (for UI write 8501)
 
 
+winget install --id Cloudflare.cloudflared
+.\cloudflared.exe tunnel --url http://localhost:8000  (in cmd)
